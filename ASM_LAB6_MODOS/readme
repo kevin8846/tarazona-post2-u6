@@ -1,0 +1,93 @@
+README – Laboratorio NASM: Modos de Direccionamiento x86
+1. Estudiante
+
+Kevin Tarazona
+
+2. Descripción del laboratorio
+
+Este laboratorio tiene como objetivo demostrar los diferentes modos de direccionamiento en arquitectura x86 utilizando lenguaje ensamblador NASM en entorno DOS (.COM).
+
+Se implementa una estructura de datos que incluye un arreglo de enteros y variables tipo registro (struct), y se accede a ellos mediante distintos modos de direccionamiento:
+
+Inmediato
+Directo
+Indirecto por registro
+Indexado
+
+El objetivo principal es observar cómo cambia la forma de acceso a memoria según el modo utilizado, verificándolo mediante DEBUG en DOSBox.
+
+3. Herramientas utilizadas
+DOSBox 0.74
+NASM 2.11 o superior
+DEBUG.COM
+Editor de texto (VSCode o Notepad++)
+4. Estructura del proyecto
+ASM_LAB6_MODOS/
+│
+├── lab6_modos.asm     → Código fuente en ensamblador
+├── lab6_modos.com     → Ejecutable generado por NASM
+└── README.md          → Documentación del laboratorio
+5. Compilación
+
+El programa se compila con el siguiente comando:
+
+nasm -f bin lab6_modos.asm -o lab6_modos.com
+
+Resultado: compilación exitosa sin errores.
+
+6. Ejecución
+
+En DOSBox:
+
+lab6_modos
+
+El programa se ejecuta en entorno DOS sin salida visible directa, ya que su propósito es la verificación mediante DEBUG.
+
+7. Depuración (DEBUG)
+
+Se utilizó DEBUG para inspección del programa:
+
+debug lab6_modos.com
+
+Comandos utilizados:
+
+t → ejecución paso a paso
+r → visualización de registros
+d ds:100 → inspección de memoria
+8. Resultados observados
+Modo inmediato
+Valores cargados directamente en instrucciones
+Ejemplo: MOV AX, 100
+Modo directo
+Acceso directo a memoria mediante etiqueta
+Ejemplo: MOV AX, [var_x]
+Modo indirecto
+Uso de registros como punteros (SI)
+AX = 85 (nota1)
+BX = 73 (nota2)
+Promedio calculado correctamente
+Modo indexado
+Acceso a arreglo mediante base + índice
+Suma del array: 10 + 20 + 30 + 40 + 50 = 150
+9. Verificación en DEBUG
+
+Se comprobó mediante:
+
+d ds:100 → visualización del array en memoria
+t → seguimiento paso a paso
+r → validación de registros
+
+Resultados clave:
+
+AX (modo indirecto) = 85
+AX final (array) = 150
+10. Conclusión
+
+El laboratorio permitió comprender cómo los distintos modos de direccionamiento afectan la forma en que el procesador accede a la memoria. Se evidenció que:
+
+El modo inmediato usa valores constantes.
+El modo directo accede a direcciones fijas.
+El modo indirecto usa registros como punteros.
+El modo indexado permite recorrer estructuras como arreglos.
+
+Estos conceptos son fundamentales para entender el funcionamiento interno del procesador x86 y la manipulación eficiente de memoria en bajo nivel.
